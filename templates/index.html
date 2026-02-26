@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Query Classifier</title>
+</head>
+<body>
+    <h1>Welcome to University Query Classifier</h1>
+    
+    {% if prediction is not none %}
+        <h2 style="color: green;"> Prediction: {{ prediction }}</h2>
+        <hr>
+    {% endif %}
+    
+    <form action="{{ url_for('index') }}" method="post">
+        <label for="student-query">Enter Your Query</label>
+        <input type="text" name="student-query" required><br><br>
+
+        <label for="department">Select your department</label>
+        <select name="department" required>
+            <option value="Academic Office">Academic Office</option>
+            <option value="Administration">Administration</option>
+            <option value="Examination Cell">Examination Cell</option>
+            <option value="Finance Office">Finance Office</option>
+            <option value="Hostel Office">Hostel Office</option>
+            <option value="IT Support">IT Support</option>
+            <option value="Library">Library</option>
+        </select><br><br>
+
+        <label for="deadline">Enter Your deadline</label>
+        <input type="number" name="deadline" required><br><br>
+        
+        <input type="submit" value="Predict">
+    </form>
+</body>
+</html>
